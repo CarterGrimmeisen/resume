@@ -13,7 +13,13 @@ const icon = 'flex items-center text-[18px] leading-none'
   <section class="toolbar mb-[-62px] flex items-center print:hidden">
     <div class="flex">
       <div class="relative">
-        <Button id="print-button" aria-label="Print" aria-haspopup="menu" aria-expanded="false" aria-controls="print-menu">
+        <Button
+          id="print-button"
+          aria-label="Print"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="print-menu"
+        >
           <Icon name="bi:printer-fill" class={`${icon} dark:text-white`} />
         </Button>
         <div
@@ -22,23 +28,23 @@ const icon = 'flex items-center text-[18px] leading-none'
           hidden
           class="absolute top-full left-2.5 z-10 min-w-60 overflow-hidden rounded-lg bg-white shadow-lg dark:bg-gray-800"
         >
-          {
-            [
-              { href: '/', label: 'Print short version' },
-              { href: '/full', label: 'Print full version' },
-            ].map(({ href, label }) => (
-              <a
-                href={`${href}?print`}
-                data-path={href}
-                role="menuitem"
-                target="_self"
-                class="block px-4 py-3 text-paragraph whitespace-nowrap text-black hover:bg-black/10 dark:text-white dark:hover:bg-white/10"
-              >
-                {label}
-                {(href === '/full') === full && <span class="ml-1.5 text-xs text-gray-500 dark:text-gray-400">current</span>}
-              </a>
-            ))
-          }
+          {[
+            { href: '/', label: 'Print short version' },
+            { href: '/full', label: 'Print full version' },
+          ].map(({ href, label }) => (
+            <a
+              href={`${href}?print`}
+              data-path={href}
+              role="menuitem"
+              target="_self"
+              class="block px-4 py-3 text-paragraph whitespace-nowrap text-black hover:bg-black/10 dark:text-white dark:hover:bg-white/10"
+            >
+              {label}
+              {(href === '/full') === full && (
+                <span class="ml-1.5 text-xs text-gray-500 dark:text-gray-400">current</span>
+              )}
+            </a>
+          ))}
         </div>
       </div>
       <Button id="theme-button" aria-label="Toggle dark mode">
